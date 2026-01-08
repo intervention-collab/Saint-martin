@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan - École Secondaire Saint-Martin</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <script type="text/babel">
+        const { useState } = React;
+        const { Building2, Users, BookOpen, Palette, FlaskConical, Info, X, ChevronDown, ChevronUp } = lucide;
+
+        const PlanEcole = () => {
+            const [selectedAile, setSelectedAile] = useState(null);
+            const [selectedRoom, setSelectedRoom] = useState(null);
+
+            const ailesInfo = {
+                centrale: {nom: "Aile Centrale", couleur: "#3B82F6", icon: Building2, description: "L'aile principale de l'école, face au stationnement et au terrain de baseball", locaux: [{nom: "Secrétariat", description: "Bureau de Sophie Tremblay, cœur administratif de l'école"}, {nom: "Bureau de la Directrice", description: "Bureau d'Isabelle Rousseau"}, {nom: "Bureau du Directeur Adjoint", description: "Bureau de Marc-Antoine Bélanger"}, {nom: "Cafétéria", description: "Gérée par Louise Martin et son équipe, lieu de rassemblement à l'heure du midi"}, {nom: "Radio-étudiante", description: "Studio de radio scolaire"}, {nom: "Journal étudiant", description: "Salle de rédaction du journal de l'école"}, {nom: "Club des élèves", description: "Salle des représentants étudiants"}, {nom: "Club DND", description: "Salle où se réunissent les joueurs de jeux de rôle"}, {nom: "Vie étudiante", description: "Bureau de Maxime Fortin, organisateur des activités"}, {nom: "Infirmerie", description: "Soins de premiers secours"}, {nom: "Bureau de la psychologue", description: "Dr. Véronique Langlois offre soutien et écoute"}, {nom: "Bureau d'orientation", description: "François Bergeron guide les élèves dans leur avenir"}]},
+                sciences: {nom: "Aile des Sciences", couleur: "#10B981", icon: FlaskConical, description: "L'aile secondaire dédiée aux sciences, mathématiques et logistique", locaux: [{nom: "Laboratoires de sciences", description: "Catherine Morin y fait ses expériences captivantes"}, {nom: "Classes de sciences", description: "Cours de biologie, chimie et physique"}, {nom: "Classes de mathématiques", description: "Philippe Côté y enseigne avec patience"}, {nom: "Local des enseignants - Math & Sciences", description: "Salle des professeurs de cette aile"}, {nom: "Classes d'éthique et vie citoyenne", description: "Réflexions sur les valeurs et la société"}, {nom: "Entrepôt", description: "Matériel et fournitures de l'école"}, {nom: "Salle des concierges", description: "Bureau de Gérard Lachance, gardien des secrets de l'école"}, {nom: "Accès stationnement de déchargement", description: "Entrée de service"}]},
+                savoirs: {nom: "Aile des Savoirs", couleur: "#8B5CF6", icon: BookOpen, description: "Face à l'aile des sciences, dédiée aux langues, histoire et connaissances", locaux: [{nom: "Bibliothèque", description: "Royaume de Marguerite Fontaine et Thomas Paradis, sanctuaire des livres"}, {nom: "Classes de français", description: "Émilie Gagnon y enseigne la littérature avec raffinement"}, {nom: "Classes d'anglais", description: "Amanda Peterson encourage l'expression orale"}, {nom: "Classes d'histoire", description: "Robert Deschamps y raconte le passé avec passion"}, {nom: "Local des enseignants - Langues & Histoire", description: "Salle des professeurs de cette aile"}, {nom: "Local informatique", description: "Alexandre Roy y règle les problèmes techniques, adjacent à la bibliothèque"}]},
+                talents: {nom: "Aile des Talents", couleur: "#F59E0B", icon: Palette, description: "Face à l'aile centrale, dédiée aux arts et à l'expression créative", locaux: [{nom: "Classes d'arts plastiques", description: "Vincent Lavoie encourage la créativité"}, {nom: "Classes de musique", description: "Juliette Beauchamp transmet sa passion musicale"}, {nom: "Classes d'art dramatique", description: "Nathalie Dubois aide les élèves à s'exprimer"}, {nom: "Auditorium", description: "Grande salle pour spectacles et assemblées"}, {nom: "Gymnase", description: "David Leclerc y enseigne l'éducation physique et entraîne l'équipe de baseball"}, {nom: "Local des professeurs - Arts & Éducation physique", description: "Salle des professeurs de cette aile"}]},
+                jardin: {nom: "Le Jardin Central", couleur: "#059669", icon: Users, description: "Aire ouverte au centre des quatre ailes, vestige du temps du couvent", locaux: [{nom: "Tables de pique-nique", description: "Lieu de rassemblement des élèves"}, {nom: "La Vieille Fontaine", description: "Ancienne fontaine du couvent, témoin de l'histoire de l'école. Centre de nombreuses légendes étudiantes"}, {nom: "Espaces verts", description: "Zones d'herbe et arbres centenaires"}, {nom: "Bancs", description: "Endroits pour se reposer et discuter"}]}
+            };
+
+            const categories = {centrale: "Aile Centrale", sciences: "Aile des Sciences", savoirs: "Aile des Savoirs", talents: "Aile des Talents", jardin: "Le Jardin Central"};
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 p-6">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                            <div className="flex items-center justify-center mb-4">
+                                <Building2 className="w-12 h-12 text-blue-600 mr-4" />
+                                <div className="text-center"><h1 className="text-4xl font-bold text-gray-800">École Secondaire Saint-Martin</h1><p className="text-gray-600 mt-2">Ancien couvent rénové • ~1000 élèves • 5 niveaux</p><p className="text-sm text-gray-500 italic mt-1">"Tous les habitants de la ville ont fréquenté cette école"</p></div>
+                            </div>
+                        </div>
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">Plan de l'école (Vue du dessus)</h2>
+                            <div className="grid grid-cols-3 gap-4 max-w-4xl mx-auto">
+                                <div className="col-span-1"></div>
+                                <div onClick={() => setSelectedAile('centrale')} className="col-span-1 bg-blue-500 hover:bg-blue-600 text-white p-8 rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-all flex flex-col items-center justify-center" style={{minHeight: '200px'}}><Building2 className="w-12 h-12 mb-3" /><h3 className="font-bold text-xl">AILE CENTRALE</h3><p className="text-sm mt-1">Administration</p></div>
+                                <div className="col-span-1"></div>
+                                <div onClick={() => setSelectedAile('savoirs')} className="col-span-1 bg-purple-500 hover:bg-purple-600 text-white p-8 rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-all flex flex-col items-center justify-center" style={{minHeight: '200px'}}><BookOpen className="w-12 h-12 mb-3" /><h3 className="font-bold text-xl">AILE DES SAVOIRS</h3><p className="text-sm mt-1">Langues & Histoire</p></div>
+                                <div onClick={() => setSelectedAile('jardin')} className="col-span-1 bg-emerald-600 hover:bg-emerald-700 text-white p-8 rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-all flex flex-col items-center justify-center relative overflow-hidden" style={{minHeight: '200px'}}><Users className="w-12 h-12 mb-3 relative z-10" /><h3 className="font-bold text-xl relative z-10">JARDIN CENTRAL</h3><p className="text-sm mt-1 relative z-10">Cour extérieure</p><div className="absolute inset-0 bg-gradient-to-br from-emerald-500 to-green-700 opacity-30"></div><div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-6xl opacity-20">⛲</div></div>
+                                <div onClick={() => setSelectedAile('sciences')} className="col-span-1 bg-green-500 hover:bg-green-600 text-white p-8 rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-all flex flex-col items-center justify-center" style={{minHeight: '200px'}}><FlaskConical className="w-12 h-12 mb-3" /><h3 className="font-bold text-xl">AILE DES SCIENCES</h3><p className="text-sm mt-1">Sciences & Math</p></div>
+                                <div className="col-span-1"></div>
+                                <div onClick={() => setSelectedAile('talents')} className="col-span-1 bg-amber-500 hover:bg-amber-600 text-white p-8 rounded-lg shadow-lg cursor-pointer transform hover:scale-105 transition-all flex flex-col items-center justify-center" style={{minHeight: '200px'}}><Palette className="w-12 h-12 mb-3" /><h3 className="font-bold text-xl">AILE DES TALENTS</h3><p className="text-sm mt-1">Arts & Sports</p></div>
+                                <div className="col-span-1"></div>
+                            </div>
+                            <div className="mt-8 text-center"><div className="inline-flex items-center bg-blue-50 text-blue-800 px-6 py-3 rounded-lg"><Info className="w-5 h-5 mr-2" /><span className="text-sm">Cliquez sur une aile pour voir les détails</span></div></div>
+                        </div>
+                        {selectedAile && (
+                            <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+                                <div className="flex items-center mb-6">{React.createElement(ailesInfo[selectedAile].icon, {className: "w-10 h-10 mr-4", style: {color: ailesInfo[selectedAile].couleur}})}<div><h2 className="text-3xl font-bold text-gray-800">{ailesInfo[selectedAile].nom}</h2><p className="text-gray-600 mt-1">{ailesInfo[selectedAile].description}</p></div></div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{ailesInfo[selectedAile].locaux.map((local, i) => (<div key={i} onClick={() => setSelectedRoom(local)} className="bg-gradient-to-br from-gray-50 to-gray-100 p-4 rounded-lg shadow hover:shadow-lg cursor-pointer transform hover:-translate-y-1 transition-all border-l-4" style={{borderColor: ailesInfo[selectedAile].couleur}}><h3 className="font-bold text-gray-800 mb-2">{local.nom}</h3><p className="text-sm text-gray-600 line-clamp-2">{local.description}</p></div>))}</div>
+                            </div>
+                        )}
+                        <div className="bg-white rounded-lg shadow-xl p-8"><h2 className="text-2xl font-bold text-gray-800 mb-4">Histoire de l'école</h2><div className="prose max-w-none text-gray-600"><p className="mb-4">L'école secondaire Saint-Martin est un ancien couvent de sœurs qui a été rénové et transformé en établissement scolaire. Cette école historique a vu passer toutes les générations de la ville, créant un lien profond entre les habitants et ce lieu d'apprentissage.</p><p className="mb-4">L'architecture unique de l'école, avec ses quatre ailes disposées autour d'un jardin central, rappelle son passé religieux. La vieille fontaine au centre du jardin est un témoin silencieux de l'histoire de l'école et fait l'objet de nombreuses légendes parmi les élèves.</p><p>Aujourd'hui, l'école accueille environ 1000 élèves répartis sur cinq niveaux (Secondaire 1 à 5), offrant un environnement d'apprentissage riche et diversifié dans un bâtiment chargé d'histoire.</p></div></div>
+                    </div>
+                    {selectedRoom && (<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"><div className="bg-white rounded-lg shadow-2xl max-w-md w-full p-6"><div className="flex justify-between items-start mb-4"><h3 className="text-2xl font-bold text-gray-800">{selectedRoom.nom}</h3><button onClick={() => setSelectedRoom(null)} className="text-gray-500 hover:text-gray-700"><X className="w-6 h-6" /></button></div><p className="text-gray-600 leading-relaxed">{selectedRoom.description}</p></div></div>)}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<PlanEcole />);
+    </script>
+</body>
+</html>

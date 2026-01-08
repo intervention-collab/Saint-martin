@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire Personnel - École Secondaire Saint-Martin</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <script type="text/babel">
+        const { useState } = React;
+        const { Users, ChevronDown, ChevronUp, Calendar } = lucide;
+
+        const PersonnelEcole = () => {
+            const [expandedCategory, setExpandedCategory] = useState(null);
+
+            const personnel = {
+                direction: [{nom: "Isabelle Rousseau", poste: "Directrice", temperament: "Visionnaire et empathique, elle inspire confiance et maintient des standards élevés tout en restant accessible", initiales: "IR", couleur: "#8B4789", dateEntree: "Août 2015"}, {nom: "Marc-Antoine Bélanger", poste: "Directeur adjoint", temperament: "Pragmatique et organisé, il gère les situations difficiles avec calme et équité", initiales: "MB", couleur: "#2C5F7C", dateEntree: "Septembre 2018"}],
+                administration: [{nom: "Sophie Tremblay", poste: "Secrétaire", temperament: "Chaleureuse et efficace, elle connaît tous les élèves par leur nom et est le cœur battant de l'école", initiales: "ST", couleur: "#D97642", dateEntree: "Janvier 2012"}],
+                enseignants: [{nom: "David Leclerc", poste: "Professeur d'éducation physique et Coach de baseball", temperament: "Énergique et motivant, il pousse ses élèves à se dépasser tout en valorisant l'esprit d'équipe", initiales: "DL", couleur: "#4A7C59", dateEntree: "Août 2014"}, {nom: "Catherine Morin", poste: "Professeure de sciences", temperament: "Curieuse et passionnée, elle rend la science fascinante avec ses expériences captivantes", initiales: "CM", couleur: "#6B5B95", dateEntree: "Septembre 2010"}, {nom: "Émilie Gagnon", poste: "Professeure de français", temperament: "Raffinée et exigeante, elle transmet son amour de la littérature avec élégance et rigueur", initiales: "EG", couleur: "#B85450", dateEntree: "Août 2008"}, {nom: "Philippe Côté", poste: "Professeur de mathématiques", temperament: "Patient et méthodique, il décompose les concepts complexes avec clarté et logique", initiales: "PC", couleur: "#3D85C6", dateEntree: "Septembre 2013"}, {nom: "Robert Deschamps", poste: "Professeur d'histoire", temperament: "Narrateur captivant et passionné, il fait revivre le passé avec des anecdotes mémorables", initiales: "RD", couleur: "#8B6914", dateEntree: "Août 1998"}, {nom: "Amanda Peterson", poste: "Professeure d'anglais", temperament: "Dynamique et encourageante, elle crée un environnement où les élèves osent s'exprimer", initiales: "AP", couleur: "#C73E1D", dateEntree: "Août 2019"}, {nom: "Vincent Lavoie", poste: "Professeur d'arts plastiques", temperament: "Créatif et libre-penseur, il encourage l'expression personnelle et l'exploration artistique", initiales: "VL", couleur: "#E67C73", dateEntree: "Septembre 2021"}, {nom: "Juliette Beauchamp", poste: "Professeure de musique", temperament: "Enthousiaste et inspirante, elle transmet sa passion musicale avec joie et bienveillance", initiales: "JB", couleur: "#9E69AF", dateEntree: "Août 2016"}, {nom: "Nathalie Dubois", poste: "Professeure d'art dramatique", temperament: "Expressive et audacieuse, elle aide les élèves à sortir de leur coquille avec confiance", initiales: "ND", couleur: "#DC4FAF", dateEntree: "Septembre 2011"}],
+                bibliotheque: [{nom: "Marguerite Fontaine", poste: "Bibliothécaire", temperament: "Douce et cultivée, elle guide les élèves vers les livres parfaits avec intuition", initiales: "MF", couleur: "#6FA8DC", dateEntree: "Août 2005"}, {nom: "Thomas Paradis", poste: "Bibliothécaire", temperament: "Organisé et serviable, il connaît l'emplacement de chaque livre et adore les recommandations", initiales: "TP", couleur: "#45818E", dateEntree: "Janvier 2020"}],
+                services: [{nom: "Alexandre Roy", poste: "Informaticien", temperament: "Calme et résolutif, il règle tous les problèmes techniques avec patience et expertise", initiales: "AR", couleur: "#5B7F95", dateEntree: "Mars 2022"}, {nom: "Maxime Fortin", poste: "Éducateur de la vie étudiante", temperament: "Jovial et à l'écoute, il est le confident des élèves et l'organisateur des activités scolaires", initiales: "MF", couleur: "#F6B26B", dateEntree: "Septembre 2017"}],
+                cantine: [{nom: "Louise Martin", poste: "Cuisinière en chef", temperament: "Maternelle et généreuse, elle nourrit les élèves comme ses propres enfants", initiales: "LM", couleur: "#E69138", dateEntree: "Septembre 2009"}, {nom: "Diane Bouchard", poste: "Cuisinière", temperament: "Souriante et efficace, elle prépare les repas avec soin et attention aux détails", initiales: "DB", couleur: "#CC7A00", dateEntree: "Janvier 2015"}, {nom: "Carole Mercier", poste: "Cuisinière", temperament: "Enjouée et travaillante, elle apporte bonne humeur et énergie à la cuisine", initiales: "CM", couleur: "#BF8040", dateEntree: "Août 2018"}],
+                soutien: [{nom: "Gérard Lachance", poste: "Concierge", temperament: "Discret et dévoué, il veille sur l'école avec fierté et connaît tous ses secrets", initiales: "GL", couleur: "#7A6952", dateEntree: "Juin 2001"}, {nom: "Dr. Véronique Langlois", poste: "Psychologue", temperament: "Empathique et professionnelle, elle offre un espace sécuritaire pour exprimer ses émotions", initiales: "VL", couleur: "#76A5AF", dateEntree: "Septembre 2014"}, {nom: "François Bergeron", poste: "Conseiller en orientation", temperament: "Optimiste et visionnaire, il aide les élèves à découvrir leur potentiel et leur chemin", initiales: "FB", couleur: "#6D9EEB", dateEntree: "Août 2016"}]
+            };
+
+            const categories = {direction: "Direction", administration: "Administration", enseignants: "Corps enseignant", bibliotheque: "Bibliothèque", services: "Services aux élèves", cantine: "Services alimentaires", soutien: "Soutien et orientation"};
+
+            const Avatar = ({ initiales, couleur }) => (
+                <div className="w-32 h-32 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg mx-auto mb-4" style={{background: `linear-gradient(135deg, ${couleur} 0%, ${couleur}dd 100%)`, border: '4px solid white'}}>{initiales}</div>
+            );
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8 mb-8 text-center">
+                            <div className="flex items-center justify-center mb-4">
+                                <svg viewBox="0 0 120 120" className="w-24 h-24"><path d="M 60 10 L 95 25 L 95 55 Q 95 85 60 110 Q 25 85 25 55 L 25 25 Z" fill="#2C5282" stroke="#1a365d" strokeWidth="2"/><rect x="55" y="35" width="10" height="45" fill="#E2E8F0" rx="2"/><rect x="40" y="52" width="40" height="10" fill="#E2E8F0" rx="2"/><path d="M 35 75 L 35 95 L 60 90 L 85 95 L 85 75 L 60 70 Z" fill="#F7FAFC" stroke="#CBD5E0" strokeWidth="1.5"/><line x1="60" y1="70" x2="60" y2="90" stroke="#CBD5E0" strokeWidth="1.5"/><circle cx="45" cy="40" r="3" fill="#F6E05E"/><circle cx="75" cy="40" r="3" fill="#F6E05E"/><circle cx="60" cy="27" r="3" fill="#F6E05E"/></svg>
+                                <div className="ml-6"><h1 className="text-4xl font-bold text-gray-800">École Secondaire Saint-Martin</h1><p className="text-xl text-gray-600 mt-2">Personnel 2025-2026</p><p className="text-sm text-gray-500 mt-1 italic">Excellence • Intégrité • Communauté</p></div>
+                            </div>
+                        </div>
+                        {Object.entries(categories).map(([key, titre]) => (
+                            <div key={key} className="mb-4">
+                                <button onClick={() => setExpandedCategory(expandedCategory === key ? null : key)} className="w-full bg-white rounded-lg shadow-md p-4 flex items-center justify-between hover:shadow-lg transition-shadow">
+                                    <h2 className="text-2xl font-bold text-gray-800">{titre}</h2>
+                                    {expandedCategory === key ? <ChevronUp className="w-6 h-6 text-indigo-600" /> : <ChevronDown className="w-6 h-6 text-indigo-600" />}
+                                </button>
+                                {expandedCategory === key && (
+                                    <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                        {personnel[key].map((p, i) => (
+                                            <div key={i} className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform">
+                                                <Avatar initiales={p.initiales} couleur={p.couleur} />
+                                                <h3 className="text-xl font-bold text-gray-800 text-center mb-2">{p.nom}</h3>
+                                                <p className="text-indigo-600 font-semibold text-center mb-2">{p.poste}</p>
+                                                <div className="flex items-center justify-center text-sm text-gray-500 mb-3"><Calendar className="w-4 h-4 mr-1" /><span>En poste depuis {p.dateEntree}</span></div>
+                                                <div className="border-t pt-3"><p className="text-sm text-gray-600 italic text-center leading-relaxed">{p.temperament}</p></div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                        <div className="bg-white rounded-lg shadow-xl p-6 mt-8 text-center"><p className="text-gray-600"><span className="font-semibold text-indigo-600">{Object.values(personnel).flat().length}</span> membres dévoués au service de nos élèves</p></div>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<PersonnelEcole />);
+    </script>
+</body>
+</html>
